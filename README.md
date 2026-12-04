@@ -4,7 +4,7 @@
 
 ### Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.35981-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.35981)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.35981-B31B1B)](https://arxiv.org/abs/2611.35981)
 [![Project Showcase](https://img.shields.io/badge/Project%20Page-Case%20Videos%20%26%20Timelines-0EA5E9)](https://illimit3.github.io/stage-robotics/)
 [![Public Rollouts](https://img.shields.io/badge/Rollouts-680%20Main--Table%20%2B%204%20Coupled-8B5CF6)](data/rollouts/README.md)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-RoboCasa365%20%7C%20LIBERO--PRO-2E7D32)](#benchmark-results)
