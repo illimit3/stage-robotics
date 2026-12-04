@@ -4,11 +4,10 @@
 
 ### Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.35981-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.35981)
 [![Project Showcase](https://img.shields.io/badge/Project%20Page-Case%20Videos%20%26%20Timelines-0EA5E9)](https://illimit3.github.io/stage-robotics/)
 [![Public Rollouts](https://img.shields.io/badge/Rollouts-680%20Main--Table%20%2B%204%20Coupled-8B5CF6)](data/rollouts/README.md)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-RoboCasa365%20%7C%20LIBERO--PRO-2E7D32)](#benchmark-results)
-[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20MIT-blue)](stage/backends/cap/LICENSE)
 
 </div>
 
@@ -300,3 +299,18 @@ python stage/examples/protocol_walkthrough.py
 ```
 
 Steps through `start` / `continue` / `recover` / `advance` with synthetic observations to check the stage state machine only; it is not an evaluation.
+
+---
+
+## Citation
+
+If you find this work useful, please cite our technical report:
+
+```bibtex
+@article{sun2026stage,
+  title={Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation},
+  author={Sun, Yuchen and Wang, Haoyu and Zhang, Hang and Yan, Qihang and Jia, Qi and Zhai, Guangtao},
+  journal={arXiv preprint arXiv:2611.35981},
+  year={2026}
+}
+```
