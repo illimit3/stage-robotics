@@ -65,14 +65,27 @@
       padding: 0 24px;
     }
 
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #2563eb 0%, #6366f1 50%, #ea580c 100%);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
     /* Sticky Glass Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      backdrop-filter: saturate(180%) blur(16px);
-      -webkit-backdrop-filter: saturate(180%) blur(16px);
-      background: rgba(250, 251, 253, 0.82);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      background: rgba(250, 251, 253, 0.78);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -158,16 +171,80 @@
       color: #fff;
     }
 
-    /* Hero */
+    /* Hero with Animated Aurora + Interactive Canvas */
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 64px 0 44px;
-      background:
-        radial-gradient(ellipse 68% 48% at 18% 0%, rgba(37, 99, 235, 0.10), transparent 65%),
-        radial-gradient(ellipse 56% 42% at 84% 4%, rgba(234, 88, 12, 0.08), transparent 60%),
-        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      padding: 68px 0 50px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 52%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
+      isolation: isolate;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .aurora {
+      position: absolute;
+      inset: -20%;
+      z-index: -2;
+      pointer-events: none;
+      filter: blur(72px);
+      opacity: 0.72;
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .aurora-orb.o1 {
+      width: 520px; height: 520px;
+      top: -6%; left: 6%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.26) 0%, rgba(99, 102, 241, 0.08) 55%, transparent 72%);
+      animation: drift1 16s ease-in-out infinite alternate;
+    }
+    .aurora-orb.o2 {
+      width: 480px; height: 480px;
+      top: 0%; right: 6%;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.22) 0%, rgba(245, 158, 11, 0.07) 55%, transparent 72%);
+      animation: drift2 19s ease-in-out infinite alternate;
+    }
+    .aurora-orb.o3 {
+      width: 440px; height: 440px;
+      top: 28%; left: 42%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(14, 165, 233, 0.06) 55%, transparent 72%);
+      animation: drift3 22s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(70px, 35px, 0) scale(1.12); }
+      100% { transform: translate3d(-30px, 60px, 0) scale(0.95); }
+    }
+    @keyframes drift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+      50%  { transform: translate3d(-65px, 45px, 0) scale(0.94); }
+      100% { transform: translate3d(35px, -25px, 0) scale(1.12); }
+    }
+    @keyframes drift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+      50%  { transform: translate3d(-50px, -35px, 0) scale(1.14); }
+      100% { transform: translate3d(55px, 25px, 0) scale(1.02); }
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
     }
     .hero-center {
       text-align: center;
@@ -178,36 +255,49 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(37, 99, 235, 0.07);
-      border: 1px solid rgba(37, 99, 235, 0.18);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(37, 99, 235, 0.22);
       color: #1d4ed8;
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.01em;
       margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
     }
     .hero-eyebrow .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.08); transform: scale(1.15); }
     }
     .hero h1 {
-      font-size: clamp(36px, 5.2vw, 58px);
+      font-size: clamp(38px, 5.4vw, 62px);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      line-height: 1.06;
+      letter-spacing: -0.038em;
       margin-bottom: 14px;
       color: var(--ink);
     }
     .hero h1 .grad {
-      background: linear-gradient(110deg, #1d4ed8 0%, #4f46e5 52%, #ea580c 100%);
+      background: linear-gradient(110deg, #1d4ed8 0%, #4f46e5 32%, #ea580c 66%, #2563eb 100%);
+      background-size: 240% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shimmerGrad 9s ease-in-out infinite;
+    }
+    @keyframes shimmerGrad {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
     .hero-subtitle {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -278,13 +368,62 @@
     .btn-outline:hover { border-color: var(--vla); color: var(--vla); }
 
     /* Hero Teaser Showcase */
+    .teaser-wrap {
+      position: relative;
+      margin-bottom: 26px;
+    }
+    .teaser-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius-lg) + 2px);
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.25), rgba(234, 88, 12, 0.42), rgba(37, 99, 235, 0.45));
+      background-size: 260% 260%;
+      animation: shimmerGrad 11s ease-in-out infinite;
+      opacity: 0.55;
+      filter: blur(12px);
+      z-index: 0;
+      pointer-events: none;
+    }
     .teaser-frame {
-      background: #fff;
-      border: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--radius-lg);
       padding: 16px;
       box-shadow: var(--shadow-lg);
-      margin-bottom: 26px;
+    }
+    /* Spotlight interactive cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, -200px) var(--my, -200px), rgba(37, 99, 235, 0.09), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::after { opacity: 1; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .hero h1 .grad, .hero-eyebrow .dot, .teaser-wrap::before { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
     .teaser-frame img {
       width: 100%;
@@ -569,6 +708,7 @@
       overflow: hidden;
     }
     .studio-top {
+      position: relative;
       padding: 24px 28px 20px;
       border-bottom: 1px solid var(--studio-border);
       display: flex;
@@ -576,7 +716,10 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 18px;
-      background: linear-gradient(180deg, rgba(37, 99, 235, 0.09) 0%, rgba(11, 17, 32, 0) 100%);
+      background:
+        radial-gradient(ellipse 46% 120% at 10% 0%, rgba(37, 99, 235, 0.22), transparent 68%),
+        radial-gradient(ellipse 42% 120% at 92% 0%, rgba(234, 88, 12, 0.16), transparent 68%),
+        linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 17, 32, 0.96) 100%);
     }
     .studio-badge {
       display: inline-flex;
@@ -1134,6 +1277,7 @@
   </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress"></div>
 
 <nav class="navbar">
   <div class="nav-inner">
@@ -1156,7 +1300,14 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-orb o1"></div>
+    <div class="aurora-orb o2"></div>
+    <div class="aurora-orb o3"></div>
+  </div>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero-center">
       <div class="hero-eyebrow">
@@ -1195,40 +1346,42 @@
       </div>
     </div>
 
-    <div class="teaser-frame">
-      <img src="assets/teaser.png" alt="STAGE rollout comparison on coupled long-horizon manipulation" data-zoom="true" />
-      <div class="teaser-caption">
-        <strong>STAGE coordinates pretrained VLA policies and Code-as-Policy programs without fine-tuning or cross-episode memory.</strong>
-        By decoupling global stage progression from local executor selection and preserving context across within-stage handoffs, STAGE resolves complex long-horizon and shared-object dependencies where loosely coupled baselines lose track of execution state.
+    <div class="teaser-wrap">
+      <div class="teaser-frame">
+        <img src="assets/teaser.png" alt="STAGE rollout comparison on coupled long-horizon manipulation" data-zoom="true" />
+        <div class="teaser-caption">
+          <strong>STAGE coordinates pretrained VLA policies and Code-as-Policy programs without fine-tuning or cross-episode memory.</strong>
+          By decoupling global stage progression from local executor selection and preserving context across within-stage handoffs, STAGE resolves complex long-horizon and shared-object dependencies where loosely coupled baselines lose track of execution state.
+        </div>
       </div>
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-card">
+      <div class="kpi-card spotlight-card">
         <div class="kpi-top">
-          <div class="kpi-val">80.00%</div>
+          <div class="kpi-val" data-count="80.00" data-suffix="%">80.00%</div>
           <span class="kpi-delta">+26.0 pp</span>
         </div>
         <div class="kpi-label">LIBERO-PRO Long Avg SR</div>
         <div class="kpi-sub">90.0% Long Task · 70.0% Long Swap</div>
       </div>
-      <div class="kpi-card amber">
+      <div class="kpi-card amber spotlight-card">
         <div class="kpi-top">
-          <div class="kpi-val">65.00%</div>
+          <div class="kpi-val" data-count="65.00" data-suffix="%">65.00%</div>
           <span class="kpi-delta">+43.1 pp</span>
         </div>
         <div class="kpi-label">RoboCasa365 Composite (XR-1)</div>
         <div class="kpi-sub">76.25% Seen · 53.75% Unseen</div>
       </div>
-      <div class="kpi-card emerald">
+      <div class="kpi-card emerald spotlight-card">
         <div class="kpi-top">
-          <div class="kpi-val">35.63%</div>
+          <div class="kpi-val" data-count="35.63" data-suffix="%">35.63%</div>
           <span class="kpi-delta">+22.5 pp</span>
         </div>
         <div class="kpi-label">RoboCasa365 Composite (RLDX-1)</div>
         <div class="kpi-sub">36.25% Seen · 35.00% Unseen</div>
       </div>
-      <div class="kpi-card purple">
+      <div class="kpi-card purple spotlight-card">
         <div class="kpi-top">
           <div class="kpi-val">680 + 4</div>
           <span class="kpi-delta neutral">0 Memory</span>
@@ -1252,22 +1405,22 @@
       Hierarchical embodied agents for long-horizon manipulation increasingly leverage vision-language models (VLMs) to coordinate pretrained vision-language-action (VLA) policies and Code-as-Policy programs. However, executor reassignment can be coupled with objective transitions, and execution context can become inconsistent across handoffs, limiting fine-grained collaboration within an unfinished objective. We introduce <strong>STAGE</strong>, an execution framework built on <strong>global–local coordination</strong> and <strong>selective context retention</strong>. The VLM planner specifies stages based on observed task progress, each defined by a fixed instruction and a completion criterion. It determines whether to continue the current stage, advance to a new stage, or initiate a recovery stage. Within each stage, the VLM planner coordinates interleaved VLA and code execution at a shared observation interval measured in action steps. STAGE preserves VLA context across executor handoffs within a stage and reinitializes it from the current observation at stage transitions. Experiments on <strong>RoboCasa365</strong> and <strong>LIBERO-PRO</strong> demonstrate that STAGE combines the complementary strengths of VLA policies and Code-as-Policy programs, outperforming standalone executors and strong agentic baselines while remaining competitive with recursive self-improvement methods without prior target-task exploration or cross-episode memory.
     </div>
 
-    <div class="pillars-grid">
-      <div class="pillar-card">
+    <div class="pillars-grid reveal">
+      <div class="pillar-card spotlight-card">
         <div class="pillar-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 12h4l4-5"/><path d="M12 12l4 5"/></svg>
         </div>
         <h3>Global–Local Coordination</h3>
         <p>A persistent stage contract <em>g = (ℓ, c)</em> fixes the active instruction and observable completion criterion, allowing the planner to freely interleave VLA calls and Code-as-Policy primitives within an unfinished stage.</p>
       </div>
-      <div class="pillar-card">
+      <div class="pillar-card spotlight-card">
         <div class="pillar-icon amber">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
         </div>
         <h3>Shared Action-Step Window</h3>
         <p>A single physical-action counter (default <em>W = 40</em> steps) bounds motion across both VLA chunks and analytic programs, returning fresh visual evidence for stage review without breaking task continuity.</p>
       </div>
-      <div class="pillar-card">
+      <div class="pillar-card spotlight-card">
         <div class="pillar-icon emerald">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </div>
@@ -1907,11 +2060,17 @@ python data/rollouts/inspect_rollouts.py \
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-  // Scrollspy for sticky navbar
+  // Scrollspy & top progress bar
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const secIds = navLinks.map(a => a.getAttribute('href').slice(1));
+  const progressBar = document.getElementById('scroll-progress');
   window.addEventListener('scroll', () => {
-    const y = window.scrollY + 120;
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docH > 0) {
+      progressBar.style.width = Math.min(100, Math.max(0, (scrollTop / docH) * 100)) + '%';
+    }
+    const y = scrollTop + 120;
     let cur = secIds[0];
     secIds.forEach(id => {
       const el = document.getElementById(id);
@@ -1919,6 +2078,192 @@ python data/rollouts/inspect_rollouts.py \
     });
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
   }, { passive: true });
+
+  // Spotlight cursor tracking on cards
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Scroll-reveal sections & cards
+  const revealTargets = document.querySelectorAll('.reveal, .bench-card, .fig-hero, .fig-card, .studio-shell, .table-card, .abstract-card');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealTargets.forEach(el => io.observe(el));
+  }
+
+  // Subtle KPI count-up on load
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.kpi-val[data-count]').forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const dur = 950;
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(2) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Interactive Hero Constellation Canvas (VLA blue <-> Code amber stage-handoff graph)
+  (function initHeroCanvas() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.getElementById('hero-canvas');
+    const hero = document.getElementById('hero-section');
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let nodes = [];
+    let pulses = [];
+    let mouse = { x: -9999, y: -9999, active: false };
+    let heroVisible = true;
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(24, Math.min(54, Math.floor((w * h) / 22000)));
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: 2.2 + Math.random() * 2.2,
+        kind: i % 3 === 0 ? 'code' : 'vla', // blue VLA & amber Code nodes
+      }));
+    }
+
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    }, { passive: true });
+    hero.addEventListener('mouseleave', () => { mouse.active = false; });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        heroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.02 }).observe(hero);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let frame = 0;
+    function draw() {
+      requestAnimationFrame(draw);
+      if (!heroVisible) return;
+      frame++;
+      ctx.clearRect(0, 0, w, h);
+
+      // Update positions with gentle cursor attraction/swirl
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = w + 20;
+        if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20;
+        if (n.y > h + 20) n.y = -20;
+        if (mouse.active) {
+          const dx = mouse.x - n.x;
+          const dy = mouse.y - n.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 170 && dist > 20) {
+            n.x += (dx / dist) * 0.32;
+            n.y += (dy / dist) * 0.32;
+          }
+        }
+      }
+
+      // Draw connecting handoff edges
+      const maxDist = 155;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * 0.24;
+            const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            g.addColorStop(0, a.kind === 'vla' ? `rgba(37, 99, 235, ${alpha})` : `rgba(234, 88, 12, ${alpha})`);
+            g.addColorStop(1, b.kind === 'vla' ? `rgba(37, 99, 235, ${alpha})` : `rgba(234, 88, 12, ${alpha})`);
+            ctx.strokeStyle = g;
+            ctx.lineWidth = a.kind !== b.kind ? 1.35 : 0.9;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+
+            // Occasionally spawn a glowing handoff signal pulse along a mixed VLA<->Code edge
+            if (frame % 26 === 0 && pulses.length < 14 && a.kind !== b.kind && Math.random() < 0.08) {
+              pulses.push({ a, b, t: 0, speed: 0.018 + Math.random() * 0.014 });
+            }
+          }
+        }
+        // Subtle mouse links
+        if (mouse.active) {
+          const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (md < 180) {
+            const alpha = (1 - md / 180) * 0.28;
+            ctx.strokeStyle = a.kind === 'vla' ? `rgba(37, 99, 235, ${alpha})` : `rgba(234, 88, 12, ${alpha})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Render glowing traveling handoff pulses
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.t += p.speed;
+        if (p.t >= 1) { pulses.splice(i, 1); continue; }
+        const px = p.a.x + (p.b.x - p.a.x) * p.t;
+        const py = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = p.t < 0.5 ? 'rgba(37, 99, 235, 0.78)' : 'rgba(234, 88, 12, 0.78)';
+        ctx.fill();
+      }
+
+      // Draw nodes with soft halo
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r + 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = n.kind === 'vla' ? 'rgba(37, 99, 235, 0.11)' : 'rgba(234, 88, 12, 0.11)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.kind === 'vla' ? 'rgba(37, 99, 235, 0.65)' : 'rgba(234, 88, 12, 0.65)';
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
 
   // Init benchmarks immediately & load showcase_data.json
   renderBenchmarks('libero');
